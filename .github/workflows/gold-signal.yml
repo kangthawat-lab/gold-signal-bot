@@ -1,0 +1,55 @@
+name: Gold Signal Monitor
+on:
+  schedule:
+    - cron: '*/5 0-2 * * 1-5'
+    - cron: '*/5 5 * * 1-5'
+    - cron: '*/5 12-16 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run mode
+        required: true
+        type: choice
+        default: normal
+        options:
+          - normal
+          - demo_alert
+          - test_heartbeat
+permissions:
+  contents: write
+concurrency:
+  group: gold-signal-monitor
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run monitor
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_MODE: ${{ inputs.mode || 'normal' }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "Missing repository secret: DISCORD_WEBHOOK_URL" >&2
+            exit 1
+          fi
+          case "$RUN_MODE" in
+            demo_alert) python check_signal.py --demo-alert --send-discord ;;
+            test_heartbeat) python check_signal.py --test-heartbeat --send-discord ;;
+            *) python check_signal.py --send-discord ;;
+          esac
+      - name: Commit state if changed
+        run: |
+          if ! git diff --quiet -- state.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "Update gold monitor state [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
