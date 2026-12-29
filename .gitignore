@@ -1,0 +1,3 @@
+__pycache__/
+*.py[cod]
+# state.json is intentionally tracked so scheduled runs can deduplicate across jobs.

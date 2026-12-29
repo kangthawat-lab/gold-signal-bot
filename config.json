@@ -1,0 +1,36 @@
+{
+  "active_plan": "plan_a_research",
+  "plans": {
+    "plan_a_research": {
+      "timezone": "Asia/Bangkok",
+      "weekdays_only": true,
+      "sessions": [
+        {"name": "จีนเช้า", "start": "07:00", "end": "10:00", "timezone": "Asia/Bangkok"},
+        {"name": "จีนเที่ยง", "start": "12:00", "end": "13:00", "timezone": "Asia/Bangkok"},
+        {"name": "นิวยอร์ก", "start": "08:00", "end": "11:30", "timezone": "America/New_York"}
+      ]
+    },
+    "plan_b": {"timezone": "Asia/Bangkok", "weekdays_only": true, "sessions": [{"name": "รอบยาว", "start": "13:00", "end": "23:30", "timezone": "Asia/Bangkok"}]},
+    "plan_c": {"timezone": "Asia/Bangkok", "weekdays_only": true, "sessions": [{"name": "จีนเช้า", "start": "08:00", "end": "10:30", "timezone": "Asia/Bangkok"}, {"name": "รอบหลัก", "start": "14:00", "end": "23:30", "timezone": "Asia/Bangkok"}]},
+    "forex_mode": {"timezone": "Asia/Bangkok", "weekdays_only": true, "sessions": [{"name": "Forex 24/5", "start": "00:00", "end": "23:59", "timezone": "Asia/Bangkok"}]}
+  },
+  "strategy": {
+    "h1_displacement_atr": 1.5,
+    "h1_wick_ratio_min": 0.5,
+    "fresh_zone_max_touches": 2,
+    "m15_equal_level_tolerance_atr": 0.15,
+    "m5_rsi_period": 14,
+    "min_candle_spread_multiple": 3.0,
+    "max_candle_atr_multiple": 2.5,
+    "large_candle_retrace_min": 0.30,
+    "large_candle_retrace_max": 0.50,
+    "sl_atr_buffer": 0.2,
+    "tp1_rr": 1.5,
+    "tp2_rr": 3.0,
+    "cooldown_minutes": 45
+  },
+  "market": {"gold_symbols": ["GC=F", "XAUUSD=X"], "fx_symbols": ["THB=X", "USDTHB=X"], "gold2go_url": "https://www.intergold.co.th/investor_core/gold2go-break/gold2go-inflight_c_v2/", "twelvedata_api_key_env": "TWELVEDATA_API_KEY", "request_timeout_seconds": 12},
+  "discord": {"connection": "messaging-1ce9ce68-338f-4c7d-8c99-0117be809e97", "placeId": "1585912138059218945", "channel": "#gold-signals", "enabled": false},
+  "heartbeat": {"enabled": true, "interval_minutes": 60, "active_sessions_only": true},
+  "state_file": "state.json"
+}
